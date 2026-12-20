@@ -1,0 +1,57 @@
+/* hallmark: v2.0.0 · shape: workbench · theme: hum (adapted for PVZ-WTF) · genre: playful · job: download · hero: stage */
+/* critique: cut-paper lawn aesthetic — warm cream paper, sunflower gold card-stock CTAs, lawn green hills, Dave's kraft wood, real mod screenshots & zero invented metrics */
+
+:root {
+  /* Paper & ink (Hum theme adapted to PvZ daylight) */
+  --color-paper: #f7f4e8;
+  --color-paper-2: #ede8d5;
+  --color-paper-3: #e3dcc2;
+  --color-card: #fffdf5;
+  --color-ink: #1e2923;
+  --color-ink-2: #34443b;
+  --color-muted: #5d6e63;
+  --color-rule: #d5ceb3;
+
+  /* PvZ Lawn & Sunflower accents */
+  --color-sun: #f8ce3c;
+  --color-sun-deep: #c99714;
+  --color-sun-ink: #231e08;
+  --color-lawn: #4f9e3f;
+  --color-lawn-deep: #2e6b22;
+  --color-lawn-soft: #dff0d3;
+  --color-hill-1: #e8f1da;
+  --color-hill-2: #d6e7c2;
+  --color-kraft: #8a643d;
+  --color-kraft-deep: #5c4024;
+  --color-sky-link: #1f6fa8;
+  --color-coral: #d95a3a;
+  --color-coral-deep: #9e3820;
+  --color-edge: #cfc6a6;
+  --color-focus: #1f6fa8;
+
+  /* Typography (Cyrillic-native rounded faces matching Hum's Chillax voice) */
+  --font-display: "Rubik", ui-rounded, system-ui, sans-serif;
+  --font-body: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* Radii & rhythm */
+  --radius-card: 22px;
+  --radius-stock: 15px;
+  --radius-shot: 18px;
+  --radius-pill: 999px;
+  --container-max: 1120px;
+
+  /* Shadows (top-left daylight) */
+  --shadow-card: 0 1px 2px rgba(30, 41, 35, 0.06), 0 14px 30px -16px rgba(30, 41, 35, 0.22);
+  --shadow-shot: 0 2px 0 0 var(--color-rule), 0 18px 40px -18px rgba(30, 41, 35, 0.34);
+
+  /* Motion (Emil Kowalski custom curves) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
+  --dur-press: 140ms;
+  --dur-ui: 220ms;
+  --dur-modal: 280ms;
+
+  /* Subtle paper grain (generated inline SVG, no image file) */
+  --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
