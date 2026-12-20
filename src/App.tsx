@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 type ShowcaseTab = 'menu' | 'almanac' | 'adventure';
-type DifficultyMode = 'medium' | 'hard';
+type DifficultyMode = 'medium' | 'hard' | 'ultra';
 
 const SHOWCASE_ITEMS: Record<
   ShowcaseTab,
@@ -33,53 +33,110 @@ const SHOWCASE_ITEMS: Record<
   },
 };
 
+const NEW_PLANTS = [
+  {
+    icon: './media/citron.png',
+    name: 'Citron',
+    desc: '350 солнца, заряжает плазму на 800 урона. Подкормка выносит ряд.',
+  },
+  {
+    icon: './media/infinut.png',
+    name: 'Infi-nut',
+    desc: '75 солнца, сам восстанавливается за 15 с. Ульта ставит щит на все ряды.',
+  },
+  {
+    icon: './media/pepperpult.png',
+    name: 'Pepper-pult',
+    desc: '200 солнца, бьёт по площади и топит лёд рядом с собой.',
+  },
+  {
+    icon: './media/rotobaga.png',
+    name: 'Rotobaga',
+    desc: '150 солнца, стреляет по диагоналям и парит над водой.',
+  },
+  {
+    icon: './media/tileturnip.png',
+    name: 'Tile Turnip',
+    desc: '0 / 250 / 500 солнца, связывает подкормку между плитками.',
+  },
+  {
+    icon: './media/chardguard.png',
+    name: 'Chard Guard',
+    desc: '75 солнца, трижды отбрасывает зомби назад.',
+  },
+];
+
 const DIFFICULTY_ROWS: {
   param: string;
   medium: string;
   hard: string;
+  ultra: string;
 }[] = [
   {
     param: 'Солнце (обычное / маленькое / большое)',
     medium: '50 / 25 / 75',
     hard: '25 / 15 / 50',
+    ultra: '25 / 15 / 50',
   },
   {
-    param: 'Здоровье зомби',
-    medium: '+30% к базе',
-    hard: '+30% к базе',
+    param: 'Размер волн зомби',
+    medium: '+60% к базе',
+    hard: '×1.5 поверх Среднего (~×2.4)',
+    ultra: 'ещё ×4/3 поверх Хард (~×3.2)',
   },
   {
-    param: 'Скорость и размер волн',
-    medium: '+15% скорость, +60% волны',
-    hard: '+15% скорость, +60% волны',
+    param: 'Конусы и ведёрщики',
+    medium: 'Обычный шанс',
+    hard: 'Вес спавна ×2',
+    ultra: 'Вес спавна ×2',
   },
   {
     param: 'Газетчик в ярости',
     medium: 'Обычный разгон',
     hard: '×1.45 к скорости',
+    ultra: '×1.45 к скорости',
   },
   {
     param: 'Урон укуса зомби',
-    medium: '+50% (кроме I, Zombie)',
+    medium: 'Стандартный',
     hard: '+50% (кроме I, Zombie)',
+    ultra: '+50% (кроме I, Zombie)',
+  },
+  {
+    param: 'Фьюзы растений',
+    medium: 'Все разрешены',
+    hard: 'Запрет Подсолнух + Подсолнух',
+    ultra: 'Запрещены все фьюзы',
+  },
+  {
+    param: 'Газонокосилки и скиллы',
+    medium: 'Включены',
+    hard: 'Включены',
+    ultra: 'Полностью отключены',
+  },
+  {
+    param: 'Хоткеи выбора семян (1–9, 0)',
+    medium: 'Работают',
+    hard: 'Работают',
+    ultra: 'Отключены',
   },
 ];
 
 const FEATURES = [
   {
     icon: './media/lightning-reed.png',
-    title: 'Растения PvZ 2 и гибриды Fusion',
-    body: 'Electric Peashooter, Laser Bean, Pea Pod, A.K.E.E., Fire Peashooter, Missile Toe, Durian, Tomb Tangler и гибриды вроде Peasunflower и Cherry Pea.',
+    title: '14 новых растений PvZ 2 с OBB-анимациями',
+    body: 'Hot Potato, Pepper-pult, Chard Guard, Rotobaga, Stunion, Red Stinger, Stallia, Gold Leaf, Citron, E.M.Peach, Infi-nut, Magnifying Grass, Tile Turnip и Sweet Potato — плюс обновлённые A.K.E.E., Durian, Laser Bean и Blover.',
   },
   {
     icon: './media/zombie-ra.png',
-    title: 'Зомби из PvZ 2 OBB',
-    body: 'Настоящие анимации из архива Android OBB, Plant Food, Power Ups и усиленные волны для тех, кому ваниль кажется слишком лёгкой.',
+    title: 'Зомби из PvZ 2 OBB и фикс ульты',
+    body: 'Настоящие анимации из архива Android OBB, Plant Food, Power Ups и починенный урон горошин от подкормки (mDamageRangeFlags).',
   },
   {
     icon: './media/daves-journal.png',
-    title: 'Журнал Дейва в магазине',
-    body: 'Новый предмет за $1500 на 2-й странице лавки Crazy Dave: навсегда отключает принудительный выбор 3 случайных растений на повторе уровней.',
+    title: 'Журнал Дейва и кнопка «Прошлые»',
+    body: 'Новый предмет за $1500 на 2-й странице магазина навсегда отключает принудительный выбор 3 случайных растений Дейвом, а кнопка «Прошлые» возвращает прошлый набор в один клик.',
   },
   {
     icon: './media/almanac-icon.png',
@@ -106,6 +163,7 @@ export function App() {
           </a>
 
           <nav className="nav-links" aria-label="Навигация">
+            <a href="#plants">Растения</a>
             <a href="#screens">Скриншоты</a>
             <a href="#difficulty">Сложность</a>
             <a href="#features">Что нового</a>
@@ -125,8 +183,9 @@ export function App() {
             <div className="hero-copy">
               <h1 className="hero-title">Классический PvZ, разогнанный до PVZ-WTF</h1>
               <p className="hero-lead">
-                Кастомный мод на базе PvZ-Portable в широком экране 1066×600: растения и зомби из
-                PvZ 2, четыре DLC-мира, хардмод на 25 солнца и русский язык прямо в настройках.
+                Кастомный мод на базе PvZ-Portable в широком экране 1066×600: 14 новых растений с
+                анимациями из PvZ 2 OBB, 4 DLC-мира, Хард и Ультра хард режимы и русский язык в
+                настройках.
               </p>
               <div className="hero-actions">
                 <a className="btn-stock btn-sun" href="#download">
@@ -161,16 +220,43 @@ export function App() {
               <span className="fact-label">уровня (50 + 4 DLC-мира)</span>
             </div>
             <div className="fact-item">
-              <span className="fact-value">1066×600</span>
-              <span className="fact-label">widescreen без чёрных полос</span>
+              <span className="fact-value">+14</span>
+              <span className="fact-label">новых растений со спрайтами OBB</span>
             </div>
             <div className="fact-item">
-              <span className="fact-value">25 / 50</span>
-              <span className="fact-label">солнца в Hard / Medium</span>
+              <span className="fact-value">3</span>
+              <span className="fact-label">режима: Средний, Хард, Ультра</span>
             </div>
             <div className="fact-item">
               <span className="fact-value">$1500</span>
               <span className="fact-label">цена Журнала Дейва</span>
+            </div>
+          </div>
+        </section>
+
+        {/* New PvZ 2 plants preview */}
+        <section id="plants" className="band band-alt">
+          <div className="wrap">
+            <div className="section-head">
+              <h2>Новые растения из PvZ 2</h2>
+              <p>
+                Всего добавлено 14 карточек с реальными покадровыми анимациями Idle, Attack и PF из
+                Android OBB.
+              </p>
+            </div>
+
+            <div className="plants-row">
+              {NEW_PLANTS.map((plant) => (
+                <article key={plant.name} className="plant-chip">
+                  <div className="plant-chip-img">
+                    <img src={plant.icon} alt={plant.name} />
+                  </div>
+                  <div>
+                    <h3>{plant.name}</h3>
+                    <p>{plant.desc}</p>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -225,8 +311,8 @@ export function App() {
             <div className="section-head">
               <h2>Переключатель сложности</h2>
               <p>
-                Меняется прямо в настройках игры галочкой «Сложный (25)» и сохраняется между
-                сессиями.
+                В настройках доступны галочки «Сложный (25)» и «Ультра хард», выбор сохраняется
+                между сессиями.
               </p>
             </div>
 
@@ -247,21 +333,43 @@ export function App() {
               >
                 Сложный (25)
               </button>
+              <button
+                type="button"
+                className="diff-btn is-ultra"
+                aria-pressed={difficulty === 'ultra'}
+                onClick={() => setDifficulty('ultra')}
+              >
+                Ультра хард
+              </button>
             </div>
 
             <table className="diff-table">
               <thead>
                 <tr>
                   <th>Параметр</th>
-                  <th>{difficulty === 'hard' ? 'Сложный (активен)' : 'Средний (активен)'}</th>
+                  <th>
+                    {difficulty === 'ultra'
+                      ? 'Ультра хард (активен)'
+                      : difficulty === 'hard'
+                        ? 'Сложный (активен)'
+                        : 'Средний (активен)'}
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 {DIFFICULTY_ROWS.map((row) => (
                   <tr key={row.param}>
                     <td>{row.param}</td>
-                    <td className={difficulty === 'hard' ? 'diff-val-hard' : 'diff-val-strong'}>
-                      {difficulty === 'hard' ? row.hard : row.medium}
+                    <td
+                      className={
+                        difficulty === 'medium' ? 'diff-val-strong' : 'diff-val-hard'
+                      }
+                    >
+                      {difficulty === 'ultra'
+                        ? row.ultra
+                        : difficulty === 'hard'
+                          ? row.hard
+                          : row.medium}
                     </td>
                   </tr>
                 ))}
@@ -307,8 +415,8 @@ export function App() {
                   <li>Распакуй папку <code>PvZ-Mod</code> в любое место на диске.</li>
                   <li>Запусти <code>Play.bat</code> — игра откроется сразу с нужными ресурсами.</li>
                   <li>
-                    В настройках включи «Русский», «Авто солнце», «Авто монеты» и при желании
-                    «Сложный (25)».
+                    В настройках включи «Русский», «Авто солнце», «Авто монеты» и выбери «Сложный
+                    (25)» или «Ультра хард».
                   </li>
                 </ol>
               </div>
@@ -323,7 +431,7 @@ export function App() {
                   Скачать с Pixeldrain
                 </a>
                 <p className="download-meta">
-                  Windows 10/11 x64, архив 149 MB, сохранения совместимы с PvZ-Portable
+                  Windows 10/11 x64, архив 156 MB, сохранения совместимы с PvZ-Portable
                 </p>
                 <p className="download-meta">
                   Примечание: на сайте может быть не последняя версия сборки.
@@ -340,6 +448,7 @@ export function App() {
             PVZ-WTF — фанатский мод на базе PvZ-Portable (LGPL-3.0). На сайте может быть не последняя версия.
           </span>
           <div className="footer-links">
+            <a href="#plants">Растения</a>
             <a href="#screens">Скриншоты</a>
             <a href="#difficulty">Сложность</a>
             <a href="#download">Скачать</a>
