@@ -122,8 +122,8 @@ const DIFFICULTY_ROWS: {
   },
   {
     param: 'Фьюзы растений',
-    medium: 'Все разрешены',
-    hard: 'Запрет Подсолнух + Подсолнух',
+    medium: 'Все (включая Орех + Орех)',
+    hard: 'Орех + Орех есть; запрет Подсолнух + Подсолнух',
     ultra: 'Запрещены все фьюзы',
   },
   {
@@ -143,13 +143,13 @@ const DIFFICULTY_ROWS: {
 const FEATURES = [
   {
     icon: './media/lightning-reed.png',
-    title: '14 новых растений PvZ 2 с OBB-анимациями',
-    body: 'Hot Potato, Pepper-pult, Chard Guard, Rotobaga, Stunion, Red Stinger, Stallia, Gold Leaf, Citron, E.M.Peach, Infi-nut, Magnifying Grass, Tile Turnip и Sweet Potato — плюс обновлённые A.K.E.E., Durian, Laser Bean и Blover.',
+    title: 'Реальные Plant Food анимации из OBB + PvZ Fusion',
+    body: '26 индивидуальных скелетных _PF-анимаций из PvZ 2 OBB (включая полный цикл Подсолнуха с постепенной выдачей солнца) и аутентичные спрайты с анимациями Вишнестрела и Солнцестрела из APK PvZ Fusion.',
   },
   {
     icon: './media/zombie-ra.png',
-    title: 'Настоящие снаряды, анимации и фикс ульты',
-    body: 'Извлечены снаряды из OBB для Pepper-pult, Citron, Red Stinger и Rotobaga, исправлены анимации атаки, голографический щит Infi-nut, светящиеся плитки и лазер Magnifying Grass.',
+    title: 'Баланс, могилы, гибрид Ореха и 1-й уровень',
+    body: 'Растения теперь разрушают могилы (400 HP, как в PvZ 2), добавлен фьюз Орех + Орех = Высокий орех (кроме Ультра харда), а на 1-м уровне есть шанс спавна Конуса, Ведра и зомби из PvZ 2.',
   },
   {
     icon: './media/daves-journal.png',
@@ -158,8 +158,8 @@ const FEATURES = [
   },
   {
     icon: './media/almanac-icon.png',
-    title: 'Удобства и русский язык',
-    body: 'Живое переключение RU/EN в настройках с 19 кириллическими шрифтами, автосбор солнц и монет, Penumbra-подсолнух на ночной локации.',
+    title: 'Единый PlantConfig и русский Альманах',
+    body: 'Характеристики всех растений вынесены в PlantConfig.cpp и автоматически подтягиваются в Альманах (HP и Урон). Канонические названия и лорные описания взяты с русской вики PvZ 2.',
   },
 ];
 
@@ -449,7 +449,7 @@ export function App() {
                   Скачать с Pixeldrain
                 </a>
                 <p className="download-meta">
-                  Windows 10/11 x64, архив 156 MB, сохранения совместимы с PvZ-Portable
+                  Windows 10/11 x64, архив 163 MB, сохранения совместимы с PvZ-Portable
                 </p>
                 <p className="download-meta">
                   Примечание: на сайте может быть не последняя версия сборки.
